@@ -3,17 +3,17 @@
 export const profile = {
   name: "Eugene Mahaso",
   firstName: "Eugene",
-  role: "Full-stack Developer / Designer",
+  role: "Web developer| Designer | Upcoming Software Engineer",
   tagline: "i design and develop things",
   email: "eugenemahaso@gmail.com",
+  location:"Nottingham / Remote",
   birthTimestamp: 946684800, // update to your own DOB unix timestamp, or remove usage in About.tsx
 };
 
 export const socials = [
-  { label: "LinkedIn", handle: "in/your-handle", href: "https://linkedin.com/in/your-handle" },
+  { label: "LinkedIn", handle: "in/eugenemahaso", href: "https://linkedin.com/in/eugenemahaso" },
   { label: "Twitter / X", handle: "@yourhandle", href: "https://x.com/yourhandle" },
-  { label: "GitHub", handle: "github.com/yourhandle", href: "https://github.com/yourhandle" },
-  { label: "Dribbble", handle: "yourhandle", href: "https://dribbble.com/yourhandle" },
+  { label: "GitHub", handle: "github.com/eugnx", href: "https://github.com/eugnx" },
   { label: "Email", handle: "eugenemahaso@gmail.com", href: "mailto:eugenemahaso@gmail.com" },
 ];
 
@@ -93,13 +93,14 @@ export const labItems: LabItem[] = [
 ];
 
 export const workExperience = [
-  { period: "2024-now", role: "Full-stack Developer at Your Company" },
-  { period: "2022-2024", role: "Software Engineer at Previous Company" },
-  { period: "2020-2022", role: "Junior Developer at First Company" },
+  { period: "2023-now", role: "Freelance Designer and Web Developer" },
+ 
 ];
 
 export const education = [
-  { period: "2018-2022", detail: "Your University — Bachelor's Degree, Computer Science" },
+  { period: "2018-2022", detail: "Hilbright Science College - O levels & A leves" },
+  { period: "2023-2025", detail: "Programming online courses" },
+  { period: "2026-now", detail: "Nottingham Trent University- Bsc(Hons) Computer Science" },
 ];
 
 export const skills = [

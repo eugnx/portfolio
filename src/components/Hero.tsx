@@ -24,7 +24,7 @@ export default function Hero() {
           <span className="text-accent-light animate-blink">_</span>
         </h1>
         <p className="text-text-dim text-base md:text-lg mb-10">
-          {profile.role}. Let me show you...
+          {profile.role}. 
         </p>
         <a
           href="#work"

@@ -26,7 +26,10 @@ export default function About() {
               <span className="text-text">this</span>.name = <span className="text-yellow-300">&apos;{profile.name}&apos;</span>
               {"\n"}
               {"    "}
-              <span className="text-text">this</span>.email = <span className="text-yellow-300">&apos;{profile.email}&apos;</span>
+              <span className="text-text">this</span>.role = <span className="text-yellow-300">&apos;{profile.role}&apos;</span>
+              {"\n"}
+              {"    "}
+              <span className="text-text">this</span>.location = <span className="text-yellow-300">&apos;{profile.location}&apos;</span>
               {"\n"}
               {"  "}
               {"}"}
