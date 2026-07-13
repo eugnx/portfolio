@@ -8,7 +8,7 @@ export default function Lab() {
         <Reveal>
           <h2 className="font-mono text-accent-light text-sm mb-2 tracking-wide">Lab /</h2>
           <p className="text-2xl md:text-3xl font-bold mb-4">
-            Experiments, side projects &amp; archived stuff
+            Experiments, Side projects &amp; Archived stuff
           </p>
           <p className="text-text-dim mb-14 max-w-xl">
             Smaller things I&apos;ve built to learn something new — open source

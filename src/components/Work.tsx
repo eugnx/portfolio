@@ -8,7 +8,7 @@ export default function Work() {
         <Reveal>
           <h2 className="font-mono text-accent-light text-sm mb-2 tracking-wide">Work /</h2>
           <p className="text-2xl md:text-3xl font-bold mb-14">
-            Selected web, mobile &amp; design projects
+             Web, Mobile &amp; Design projects
           </p>
         </Reveal>
 

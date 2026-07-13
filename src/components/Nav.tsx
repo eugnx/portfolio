@@ -68,7 +68,7 @@ export default function Nav() {
             href="#start"
             className="font-mono text-base tracking-tight text-text hover:text-accent-light transition-colors shrink-0"
           >
-            <span className="text-accent-light">&lt;</span>EM
+            <span className="text-accent-light">&lt;</span>Eugene
             <span className="text-accent-light">/&gt;</span>
           </a>
 

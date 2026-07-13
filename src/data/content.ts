@@ -4,7 +4,7 @@ export const profile = {
   name: "Eugene Mahaso",
   firstName: "Eugene",
   role: "Web developer| Designer | Upcoming Software Engineer",
-  tagline: "i design and develop things",
+  tagline: "i Design and Develop...",
   email: "eugenemahaso@gmail.com",
   location:"Nottingham / Remote",
   birthTimestamp: 946684800, // update to your own DOB unix timestamp, or remove usage in About.tsx
@@ -29,11 +29,11 @@ export type Project = {
 export const workProjects: Project[] = [
   {
     id: "project-one",
-    title: "Project One",
+    title: "Solar-Bright",
     number: "00",
     description: "A short description of this project and the problem it solved.",
     tags: ["Next.js", "TypeScript"],
-    href: "#",
+    href: "https://solarbrighttech.netlify.app/",
   },
   {
     id: "project-two",
@@ -86,10 +86,10 @@ export type LabItem = {
 export const labItems: LabItem[] = [
   { title: "Experiment One", category: "Codepen", href: "#" },
   { title: "Experiment Two", category: "Codepen", href: "#" },
-  { title: "Open Source Utility", category: "Random", href: "#" },
-  { title: "Mini Game", category: "Random", href: "#" },
-  { title: "Old Portfolio v1", category: "Archive", href: "#" },
-  { title: "Old Portfolio v2", category: "Archive", href: "#" },
+  { title: "WordQuest", category: "Game", href: "#" },
+  { title: "Sudoku", category: "Game", href: "#" },
+  { title: "Old Portfolio v1", category: "Archive", href: "https://eugenemahasov1.netlify.app/" },
+  { title: "NewPortfolio v2", category: "Archive", href: "#" },
 ];
 
 export const workExperience = [
