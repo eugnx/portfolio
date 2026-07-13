@@ -34,13 +34,13 @@ export default function Work() {
 
                 <h3 className="mt-8 text-xl font-bold leading-snug pr-4">{project.title}</h3>
 
-                <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-accent p-6">
-                  <p className="text-sm text-text/90 mb-3">{project.description}</p>
+                <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-accent-light p-6">
+                  <p className="text-sm text-bg/90 mb-3">{project.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono text-[11px] px-2 py-1 rounded-full bg-bg/30 text-text"
+                        className="font-mono text-[11px] px-2 py-1 rounded-full bg-bg/20 text-bg"
                       >
                         {tag}
                       </span>

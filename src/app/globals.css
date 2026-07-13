@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #1a1529;
-  --bg-alt: #221b38;
-  --bg-card: #251e3d;
-  --accent: #5918df;
-  --accent-light: #8b5cf6;
-  --text: #f9f9f9;
-  --text-dim: #b3aec2;
-  --border: rgba(249, 249, 249, 0.1);
+  --bg: #000000;
+  --bg-alt: #0a0a0a;
+  --bg-card: #121212;
+  --accent: #65a30d;
+  --accent-light: #a3e635;
+  --text: #f5f5f5;
+  --text-dim: #9a9a9a;
+  --border: rgba(245, 245, 245, 0.12);
 }
 
 @theme inline {
@@ -40,8 +40,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--text);
+  background: var(--accent-light);
+  color: var(--bg);
 }
 
 ::-webkit-scrollbar {
