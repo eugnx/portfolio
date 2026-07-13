@@ -37,7 +37,7 @@ export const workProjects: Project[] = [
   },
   {
     id: "project-two",
-    title: "Project Two",
+    title: "Student productivity platform",
     number: "01",
     description: "A short description of this project and the problem it solved.",
     tags: ["React", "Node.js"],
@@ -45,7 +45,7 @@ export const workProjects: Project[] = [
   },
   {
     id: "project-three",
-    title: "Project Three",
+    title: "ToDoList API with JWT Auth",
     number: "02",
     description: "A short description of this project and the problem it solved.",
     tags: ["Vue", "Tailwind"],
@@ -86,8 +86,8 @@ export type LabItem = {
 export const labItems: LabItem[] = [
   { title: "Experiment One", category: "Codepen", href: "#" },
   { title: "Experiment Two", category: "Codepen", href: "#" },
-  { title: "WordQuest", category: "Game", href: "#" },
-  { title: "Sudoku", category: "Game", href: "#" },
+  { title: "WordQuest", category: "Game", href: "https://github.com/eugnx/Wordquest.git" },
+  { title: "Sudoku", category: "Game", href: "https://github.com/eugnx/Sudoku_Project_2026.git" },
   { title: "Old Portfolio v1", category: "Archive", href: "https://eugenemahasov1.netlify.app/" },
   { title: "NewPortfolio v2", category: "Archive", href: "https://eugenemahaso.netlify.app/" },
 ];
