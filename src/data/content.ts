@@ -31,8 +31,8 @@ export const workProjects: Project[] = [
     id: "project-one",
     title: "Solar-Bright",
     number: "00",
-    description: "A short description of this project and the problem it solved.",
-    tags: ["Next.js", "TypeScript"],
+    description: "Renewable sources of energy that are eco friendly.",
+    tags: ["Next.js", "TypeScript",],
     href: "https://solarbrighttech.netlify.app/",
   },
   {
@@ -89,7 +89,7 @@ export const labItems: LabItem[] = [
   { title: "WordQuest", category: "Game", href: "#" },
   { title: "Sudoku", category: "Game", href: "#" },
   { title: "Old Portfolio v1", category: "Archive", href: "https://eugenemahasov1.netlify.app/" },
-  { title: "NewPortfolio v2", category: "Archive", href: "#" },
+  { title: "NewPortfolio v2", category: "Archive", href: "https://eugenemahaso.netlify.app/" },
 ];
 
 export const workExperience = [
