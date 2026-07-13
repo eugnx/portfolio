@@ -1,5 +1,6 @@
+import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
-import { profile, socials } from "@/data/content";
+import { socials } from "@/data/content";
 
 export default function Contact() {
   return (
@@ -11,12 +12,7 @@ export default function Contact() {
           <p className="text-text-dim mb-10 max-w-lg mx-auto">
             Got a project in mind, or just want to say hi? My inbox is always open.
           </p>
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 font-mono text-sm bg-accent-light text-bg px-8 py-4 rounded-full hover:bg-accent transition-colors"
-          >
-            Get in touch
-          </a>
+          <ContactForm />
         </Reveal>
 
         <Reveal delay={150}>

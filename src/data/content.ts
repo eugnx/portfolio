@@ -5,7 +5,7 @@ export const profile = {
   firstName: "Eugene",
   role: "Full-stack Developer / Designer",
   tagline: "i design and develop things",
-  email: "your.email@example.com",
+  email: "eugenemahaso@gmail.com",
   birthTimestamp: 946684800, // update to your own DOB unix timestamp, or remove usage in About.tsx
 };
 
@@ -14,7 +14,7 @@ export const socials = [
   { label: "Twitter / X", handle: "@yourhandle", href: "https://x.com/yourhandle" },
   { label: "GitHub", handle: "github.com/yourhandle", href: "https://github.com/yourhandle" },
   { label: "Dribbble", handle: "yourhandle", href: "https://dribbble.com/yourhandle" },
-  { label: "Email", handle: "your.email@example.com", href: "mailto:your.email@example.com" },
+  { label: "Email", handle: "eugenemahaso@gmail.com", href: "mailto:eugenemahaso@gmail.com" },
 ];
 
 export type Project = {
