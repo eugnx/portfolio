@@ -110,14 +110,15 @@ export const skills = [
   "Next.js",
   "Node.js",
   "Tailwind CSS",
+  "Python",
+  "Java",
+  "C++",
   "PostgreSQL",
   "MongoDB",
-  "Docker",
-  "GraphQL",
+  "MySQL",
   "REST APIs",
   "Git",
-  "AWS",
   "Figma",
-  "Jest",
-  "CI/CD",
+  
+  
 ];
