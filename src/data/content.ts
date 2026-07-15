@@ -48,7 +48,7 @@ export const workProjects: Project[] = [
     title: "ToDoList API with JWT Auth",
     number: "02",
     description: "A short description of this project and the problem it solved.",
-    tags: ["Vue", "Tailwind"],
+    tags: ["Next.js", "Java Springboot", "MySql", "JWT Auth"],
     href: "#",
   },
   {
