@@ -51,6 +51,7 @@ export const workProjects: Project[] = [
     tags: ["Next.js", "Java Springboot", "MySql", "JWT Auth"],
     href: "#",
   },
+  /** 
   {
     id: "project-four",
     title: "Project Four",
@@ -75,6 +76,7 @@ export const workProjects: Project[] = [
     tags: ["API", "PostgreSQL"],
     href: "#",
   },
+  */
 ];
 
 export type LabItem = {
