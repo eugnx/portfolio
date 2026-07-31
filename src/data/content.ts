@@ -49,7 +49,7 @@ export const workProjects: Project[] = [
     number: "02",
     description: "A short description of this project and the problem it solved.",
     tags: ["Next.js", "Java Springboot", "MySql", "JWT Auth"],
-    href: "#",
+    href: "https://jwt-todo-fullstack.vercel.app/",
   },
   /** 
   {
