@@ -132,9 +132,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .hero-background {
   background: radial-gradient(ellipse at 80% 12%, #263d0d80, transparent 55%), radial-gradient(ellipse at 5% 95%, #1c2e0960, transparent 48%);
 }
-.avatar-background {
-  background: radial-gradient(ellipse at center, #304817 0%, #141c11 48%, #101210 76%);
-}
 @media (min-width: 768px) { .section-padding { padding: 6.5rem 2.5rem; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

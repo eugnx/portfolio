@@ -2,11 +2,13 @@ import Image from "next/image";
 
 export default function Avatar() {
   return (
-    <div className="relative mx-auto w-full max-w-[440px]">
-      <div className="relative isolate aspect-square overflow-hidden rounded-[2rem] border border-accent-light/20 bg-bg-card">
-        <div aria-hidden className="absolute inset-0 -z-10 avatar-background" />
-        <Image src="/avatar.png" alt="Stylised 3D avatar of Eugene wearing glasses" fill sizes="(max-width: 520px) 85vw, 440px" className="object-contain p-3" />
-      </div>
-    </div>
+    <Image
+      src="/avatar-portrait.png"
+      alt="Stylised full-body 3D avatar of Eugene wearing glasses"
+      width={1024}
+      height={1536}
+      sizes="(max-width: 639px) 260px, (max-width: 1023px) 340px, 365px"
+      className="mx-auto h-auto w-full max-w-[260px] object-contain sm:max-w-[340px] lg:max-w-[365px]"
+    />
   );
 }

@@ -17,7 +17,8 @@ assert.match(homepage, /Freelance Web Developer · Danai Motors/);
 assert.match(homepage, /October 2026 – present/);
 assert.match(homepage, /data-reveal/);
 assert.match(homepage, /scroll-progress/);
-assert.doesNotMatch(homepage, /Wave hello|Stop wave|avatar-wave\.webp/);
+assert.doesNotMatch(homepage, /Wave hello|Stop wave|avatar-wave\.webp|avatar-background/);
+assert.match(homepage, /avatar-portrait\.png/);
 assert.match(homepage, /property="og:image"/);
 assert.match(homepage, /application\/ld\+json/);
 assert.doesNotMatch(homepage, /href="#"|yourhandle|A short description of this project/);
@@ -47,7 +48,7 @@ await get("/opengraph-image", "image/png");
 assert.match(homepage, /href="\/Eugene_Mahaso_CV.pdf"/);
 const cv = await get("/Eugene_Mahaso_CV.pdf", "application/pdf");
 assert.equal(Buffer.from(await cv.arrayBuffer()).subarray(0, 4).toString(), "%PDF");
-const avatar = await get("/avatar.png", "image/png");
+const avatar = await get("/avatar-portrait.png", "image/png");
 assert.equal(Buffer.from(await avatar.arrayBuffer()).subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
 for (const file of ["task-manager", "solarbright", "danai-motors"]) {
   await get(`/${file}.webp`, "image/webp");
