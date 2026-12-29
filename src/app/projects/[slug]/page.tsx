@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16 md:px-10 md:py-24">
+    <main className="page-enter mx-auto max-w-4xl px-6 py-16 md:px-10 md:py-24">
       <Link href="/#work" className="font-mono text-sm text-accent-light hover:underline">← Back to projects</Link>
       <div className="mt-12">
         <p className="font-mono text-sm text-accent-light">{project.category} / {project.status}</p>

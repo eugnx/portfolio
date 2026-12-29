@@ -4,7 +4,7 @@ import { workProjects, type Project } from "@/data/content";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-card transition-colors hover:border-accent-light/45">
+    <article data-reveal className="motion-card group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-card transition-colors hover:border-accent-light/45">
       {project.image ? (
         <div className="relative aspect-[2/1] overflow-hidden border-b border-border bg-bg-alt">
           <Image src={project.image} alt={project.imageAlt ?? ""} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 46vw, 32vw" className="object-cover object-top" />
@@ -43,9 +43,9 @@ export default function Work() {
   return (
     <section id="work" className="section-padding">
       <div className="mx-auto max-w-6xl">
-        <p className="section-label">Work /</p>
-        <h2 className="section-heading">Selected projects</h2>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-text-dim">A mix of full-stack applications, backend experiments and business websites. Explore the problem, my contribution and the architecture behind each project.</p>
+        <p data-reveal className="section-label">Work /</p>
+        <h2 data-reveal className="section-heading">Selected projects</h2>
+        <p data-reveal className="mt-3 max-w-2xl text-lg leading-relaxed text-text-dim">A mix of full-stack applications, backend experiments and business websites. Explore the problem, my contribution and the architecture behind each project.</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {workProjects.map(project => <ProjectCard key={project.id} project={project} />)}
         </div>
