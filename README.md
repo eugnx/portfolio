@@ -24,7 +24,7 @@ For production route checks, run `npm run build`, then `npm run start -- --port 
 - `src/data/content.ts`: profile, project case studies, status, skills and experience.
 - `src/app/projects/[slug]/page.tsx`: static project detail pages.
 - `public/Eugene_Mahaso_CV.pdf`: the owner-approved public CV. Replace with an approved public-safe version when updated.
-- `public/avatar.png`: the static PNG avatar supplied by the owner.
+- `public/avatar-portrait.png`: the original transparent PNG avatar supplied by the owner, displayed without a frame.
 - `src/components/ScrollEffects.tsx`: scroll progress and one-time section reveals; motion respects the visitor’s reduced-motion preference.
 - `public/*-motors.webp`, `public/task-manager.webp`, `public/solarbright.webp`: screenshots of live project pages.
 
