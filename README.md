@@ -17,11 +17,13 @@ npm run build
 
 Open http://localhost:3000.
 
+For production route checks, run `npm run build`, then `npm run start -- --port 3100` in one terminal and `npm run test:smoke` in another.
+
 ## Content
 
 - `src/data/content.ts`: profile, project case studies, status, skills and experience.
 - `src/app/projects/[slug]/page.tsx`: static project detail pages.
-- CV requests use the existing public portfolio email address. Add a downloadable PDF only after the owner approves public distribution.
+- `public/Eugene_Mahaso_CV.pdf`: the owner-approved public CV. Replace with an approved public-safe version when updated.
 - `public/avatar-still.webp` and `public/avatar-wave.webp`: compressed avatar assets. Motion is opt-in.
 - `public/*-motors.webp`, `public/task-manager.webp`, `public/solarbright.webp`: screenshots of live project pages.
 

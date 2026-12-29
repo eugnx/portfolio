@@ -10,7 +10,7 @@ export default function Contact() {
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-text-dim">I&apos;m interested in UK software engineering placements, internships and opportunities to collaborate. If you have a role or project in mind, I&apos;d love to hear from you.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <ContactForm />
-          <a className="button-secondary" href={profile.cv}>Request CV <span aria-hidden>↗</span></a>
+          <a className="button-secondary" href={profile.cv} download>Download CV <span aria-hidden>↓</span></a>
         </div>
         <ul className="mt-8 flex flex-wrap justify-center gap-5 font-mono text-sm text-text-dim">
           {socials.map(s => <li key={s.label}><a href={s.href} className="hover:text-accent-light">{s.label} <span aria-hidden>↗</span></a></li>)}

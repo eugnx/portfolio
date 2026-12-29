@@ -10,7 +10,7 @@ export default function About() {
           <div>
             <p className="text-xl leading-relaxed text-text">{profile.intro}</p>
             <p className="mt-4 leading-relaxed text-text-dim">My personal and academic projects have given me hands-on practice with authentication, database design, external API integration and user-facing interfaces. I like learning by building and refining real applications.</p>
-            <a href={profile.cv} className="mt-6 inline-flex items-center gap-2 font-mono text-sm text-accent-light hover:underline">Request my CV <span aria-hidden>↗</span></a>
+            <a href={profile.cv} download className="mt-6 inline-flex items-center gap-2 font-mono text-sm text-accent-light hover:underline">Download my CV <span aria-hidden>↓</span></a>
           </div>
           <div className="min-w-0 rounded-xl border border-border bg-bg-card p-5 sm:p-7">
             <div className="mb-5 flex items-center gap-2" aria-hidden><span className="h-2.5 w-2.5 rounded-full bg-red-400/80" /><span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" /><span className="h-2.5 w-2.5 rounded-full bg-accent-light/80" /><span className="ml-2 font-mono text-xs text-text-dim">profile.ts</span></div>

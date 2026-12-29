@@ -39,7 +39,9 @@ assert.match(robots, /Sitemap:/);
 const sitemap = await (await get("/sitemap.xml", "xml")).text();
 for (const slug of projectPaths) assert.ok(sitemap.includes(`/projects/${slug}`));
 await get("/opengraph-image", "image/png");
-assert.match(homepage, /mailto:eugenemahaso@gmail.com\?subject=CV%20request/);
+assert.match(homepage, /href="\/Eugene_Mahaso_CV.pdf"/);
+const cv = await get("/Eugene_Mahaso_CV.pdf", "application/pdf");
+assert.equal(Buffer.from(await cv.arrayBuffer()).subarray(0, 4).toString(), "%PDF");
 for (const file of ["avatar-still", "avatar-wave", "task-manager", "solarbright", "danai-motors"]) {
   await get(`/${file}.webp`, "image/webp");
 }

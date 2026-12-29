@@ -20,8 +20,8 @@ export default function Hero() {
           <p className="mt-3 font-mono text-xs text-text-dim">{profile.location}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#work" className="button-primary">Explore my work <span aria-hidden>↗</span></a>
-            <a href={profile.cv} className="button-secondary">
-              <span aria-hidden>↗</span> Request CV
+            <a href={profile.cv} download className="button-secondary">
+              <span aria-hidden>↓</span> Download CV
             </a>
           </div>
           <div className="mt-6 flex flex-wrap gap-5 font-mono text-sm">

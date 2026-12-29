@@ -9,7 +9,7 @@ export const profile = {
   email: "eugenemahaso@gmail.com",
   location: "Nottingham, United Kingdom",
   availability: "Seeking a 2027 UK placement",
-  cv: "mailto:eugenemahaso@gmail.com?subject=CV%20request",
+  cv: "/Eugene_Mahaso_CV.pdf",
 };
 
 export const socials = [
@@ -136,6 +136,7 @@ export const labItems = [
 
 export const workExperience = [
   { period: "2023 – present", role: "Freelance designer & web developer", detail: "Build and refine websites, translating business requirements into usable digital experiences." },
+  { period: "Professional experience", role: "Motion7 · Harare", detail: "Collaborated with colleagues on client work, adapting to business requirements and communicating with team members." },
 ];
 
 export const education = [
