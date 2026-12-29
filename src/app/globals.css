@@ -90,6 +90,15 @@ body {
   .motion-card:hover { translate: 0 -3px; border-color: #a3e63573; }
 }
 
+/* Cursor-following portrait: transform only, leaving the hover area fixed. */
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .avatar-portrait {
+    transform: translate3d(var(--avatar-x, 0px), var(--avatar-y, 0px), 0);
+    transition: transform 380ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .avatar-hover:hover .avatar-portrait { transition-duration: 140ms; }
+}
+
 /* Portfolio layout and interaction defaults */
 html { scroll-padding-top: 96px; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {

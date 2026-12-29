@@ -19,6 +19,8 @@ assert.match(homepage, /data-reveal/);
 assert.match(homepage, /scroll-progress/);
 assert.doesNotMatch(homepage, /Wave hello|Stop wave|avatar-wave\.webp|avatar-background/);
 assert.match(homepage, /avatar-portrait\.png/);
+assert.match(homepage, /avatar-hover/);
+assert.match(homepage, /avatar-portrait pointer-events-none/);
 assert.match(homepage, /property="og:image"/);
 assert.match(homepage, /application\/ld\+json/);
 assert.doesNotMatch(homepage, /href="#"|yourhandle|A short description of this project/);
