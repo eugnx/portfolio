@@ -1,55 +1,53 @@
-import Reveal from "@/components/Reveal";
-import { workProjects } from "@/data/content";
+import Image from "next/image";
+import Link from "next/link";
+import { workProjects, type Project } from "@/data/content";
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-card transition-colors hover:border-accent-light/45">
+      {project.image ? (
+        <div className="relative aspect-[2/1] overflow-hidden border-b border-border bg-bg-alt">
+          <Image src={project.image} alt={project.imageAlt ?? ""} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 46vw, 32vw" className="object-cover object-top" />
+        </div>
+      ) : (
+        <div className="flex min-h-40 flex-col justify-center gap-2 border-b border-border bg-bg-alt px-5 py-5" aria-label={project.status === "In development" ? "Project workflow" : "Application workflow"}>
+          {project.architecture.map((step, i) => (
+            <div key={step} className="flex items-center gap-3 font-mono text-xs text-text-dim">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-accent-light/25 bg-accent-light/5 text-accent-light" aria-hidden>{i + 1}</span>
+              <span>{step}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-mono text-[11px] text-text-dim">{project.category}</p>
+          <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] ${project.status === "In development" ? "border-amber-300/25 text-amber-300" : "border-accent-light/25 text-accent-light"}`}>{project.status}</span>
+        </div>
+        <h3 className="mt-4 text-2xl font-bold">{project.title}</h3>
+        <p className="mt-2 text-base leading-relaxed text-text-dim">{project.description}</p>
+        <div className="mt-5 mb-6 flex flex-wrap gap-2">
+          {project.tags.map(tag => <span key={tag} className="rounded-md border border-border px-2 py-1 font-mono text-xs text-text-dim">{tag}</span>)}
+        </div>
+        <div className="mt-auto flex flex-wrap gap-4 border-t border-border pt-4">
+          <Link href={`/projects/${project.id}`} className="font-mono text-sm text-accent-light hover:underline">Case study <span aria-hidden>→</span></Link>
+          {project.demo && <a href={project.demo} className="font-mono text-sm text-text-dim hover:text-text" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden>↗</span></a>}
+          {project.repository && <a href={project.repository} className="font-mono text-sm text-text-dim hover:text-text" target="_blank" rel="noopener noreferrer">Source <span aria-hidden>↗</span></a>}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Work() {
   return (
-    <section id="work" className="py-28 px-6 md:px-10">
-      <div className="max-w-6xl mx-auto">
-        <Reveal>
-          <h2 className="font-mono text-accent-light text-sm mb-2 tracking-wide">Work /</h2>
-          <p className="text-2xl md:text-3xl font-bold mb-14">
-             Web, Mobile &amp; Design projects
-          </p>
-        </Reveal>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {workProjects.map((project, i) => (
-            <Reveal key={project.id} delay={i * 80}>
-              <a
-                href={project.href}
-                className="group relative block h-64 rounded-2xl bg-bg-card border border-border p-6 overflow-hidden transition-transform hover:-translate-y-1"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-text-dim">{project.number}</span>
-                  <svg
-                    className="w-5 h-5 text-text-dim transition-transform duration-500 group-hover:rotate-180 group-hover:text-accent-light"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M4 4v5h5M20 20v-5h-5M4 9a8 8 0 0114-4.9M20 15a8 8 0 01-14 4.9" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-
-                <h3 className="mt-8 text-xl font-bold leading-snug pr-4">{project.title}</h3>
-
-                <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-accent-light p-6">
-                  <p className="text-sm text-bg/90 mb-3">{project.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[11px] px-2 py-1 rounded-full bg-bg/20 text-bg"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </a>
-            </Reveal>
-          ))}
+    <section id="work" className="section-padding">
+      <div className="mx-auto max-w-6xl">
+        <p className="section-label">Work /</p>
+        <h2 className="section-heading">Selected projects</h2>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-text-dim">A mix of full-stack applications, backend experiments and business websites. Explore the problem, my contribution and the architecture behind each project.</p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {workProjects.map(project => <ProjectCard key={project.id} project={project} />)}
         </div>
       </div>
     </section>

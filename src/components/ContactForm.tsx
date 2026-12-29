@@ -1,203 +1,75 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useRef, useState, type FormEvent } from "react";
+import { profile } from "@/data/content";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-
 type Status = "idle" | "sending" | "success" | "error";
 
 export default function ContactForm() {
-  const [render, setRender] = useState(false);
-  const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const [status, setStatus] = useState<Status>("idle");
-  const dialogRef = useRef<HTMLDivElement>(null);
 
-  const openModal = () => {
+  function openModal() {
     setStatus("idle");
-    setRender(true);
-    requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true)));
-  };
+    dialogRef.current?.showModal();
+  }
 
-  const closeModal = () => {
-    setOpen(false);
-    window.setTimeout(() => setRender(false), 300);
-  };
+  function closeModal() {
+    dialogRef.current?.close();
+  }
 
-  useEffect(() => {
-    if (!render) return;
-
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeModal();
-    };
-    window.addEventListener("keydown", onKey);
-
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [render]);
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-
-    if (!ACCESS_KEY) {
-      setStatus("error");
-      return;
-    }
-
-    setStatus("sending");
-    const form = e.currentTarget;
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!ACCESS_KEY || status === "sending") return;
+    const form = event.currentTarget;
     const formData = new FormData(form);
     formData.append("access_key", ACCESS_KEY);
-
+    setStatus("sending");
     try {
-      const res = await fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.success) {
-        setStatus("success");
-        form.reset();
-      } else {
-        setStatus("error");
-      }
+      const response = await fetch(WEB3FORMS_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: formData });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error("Unable to send");
+      form.reset();
+      setStatus("success");
     } catch {
       setStatus("error");
     }
   }
 
+  if (!ACCESS_KEY) {
+    return <a className="button-primary" href={`mailto:${profile.email}`}>Email me <span aria-hidden>↗</span></a>;
+  }
+
   return (
     <>
-      <button
-        type="button"
-        onClick={openModal}
-        className="inline-flex items-center gap-2 font-mono text-sm bg-accent-light text-bg px-8 py-4 rounded-full hover:bg-accent transition-colors"
-      >
-        Get in touch
-      </button>
-
-      {render &&
-        createPortal(
-          <div
-            className={`fixed inset-0 z-[100] flex items-center justify-center p-4 transition-opacity duration-300 ${
-              open ? "opacity-100" : "opacity-0"
-            }`}
-            onMouseDown={(e) => {
-              if (e.target === e.currentTarget) closeModal();
-            }}
-          >
-            <div className="absolute inset-0 bg-bg/80 backdrop-blur-sm" />
-
-          <div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="contact-form-title"
-            className={`relative w-full max-w-md rounded-3xl border border-border bg-bg-card p-8 shadow-[0_0_0_1px_rgba(163,230,53,0.1),0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-300 ${
-              open ? "opacity-100 scale-100" : "opacity-0 scale-95"
-            }`}
-          >
-            <button
-              type="button"
-              aria-label="Close"
-              onClick={closeModal}
-              className="absolute top-5 right-5 text-text-dim hover:text-accent-light transition-colors"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-              </svg>
-            </button>
-
-            {status === "success" ? (
-              <div className="py-6 text-center">
-                <p className="text-accent-light text-4xl mb-4">&#10003;</p>
-                <h3 className="text-xl font-bold mb-2">Message sent</h3>
-                <p className="text-text-dim text-sm">
-                  Thanks for reaching out — I&apos;ll get back to you soon.
-                </p>
-              </div>
-            ) : (
-              <>
-                <h3 id="contact-form-title" className="text-xl font-bold mb-1">
-                  Get in touch
-                </h3>
-                <p className="text-text-dim text-sm mb-6">
-                  Fill in the form below and I&apos;ll reply as soon as I can.
-                </p>
-
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
-                  <input type="hidden" name="subject" value="New message from portfolio contact form" />
-
-                  <div>
-                    <label htmlFor="name" className="block text-xs font-mono text-text-dim mb-1.5">
-                      Name
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      disabled={status === "sending"}
-                      className="w-full rounded-lg border border-border bg-bg px-4 py-2.5 text-sm text-text outline-none transition-colors focus:border-accent-light disabled:opacity-50"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="email" className="block text-xs font-mono text-text-dim mb-1.5">
-                      Email
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      disabled={status === "sending"}
-                      className="w-full rounded-lg border border-border bg-bg px-4 py-2.5 text-sm text-text outline-none transition-colors focus:border-accent-light disabled:opacity-50"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-xs font-mono text-text-dim mb-1.5">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
-                      required
-                      disabled={status === "sending"}
-                      className="w-full resize-none rounded-lg border border-border bg-bg px-4 py-2.5 text-sm text-text outline-none transition-colors focus:border-accent-light disabled:opacity-50"
-                    />
-                  </div>
-
-                  {status === "error" && (
-                    <p className="text-sm text-red-400">
-                      {ACCESS_KEY
-                        ? "Something went wrong sending your message. Please try again."
-                        : "The contact form isn't configured yet — add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to .env.local."}
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="w-full font-mono text-sm bg-accent-light text-bg py-3 rounded-full hover:bg-accent transition-colors disabled:opacity-60"
-                  >
-                    {status === "sending" ? "Sending..." : "Send message"}
-                  </button>
-                </form>
-              </>
-            )}
-            </div>
-          </div>,
-          document.body
+      <button ref={triggerRef} type="button" onClick={openModal} className="button-primary">Get in touch <span aria-hidden>↗</span></button>
+      <dialog ref={dialogRef} aria-labelledby="contact-title" onClose={() => triggerRef.current?.focus()} onCancel={event => { if (status === "sending") event.preventDefault(); }} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-bg-card p-6 text-left text-text shadow-xl backdrop:bg-black/75 sm:p-8">
+        <div className="flex items-center justify-between gap-4">
+          <h2 id="contact-title" className="text-2xl font-bold">Get in touch</h2>
+          <button type="button" disabled={status === "sending"} onClick={closeModal} aria-label="Close contact form" className="rounded-md border border-border px-3 py-1 text-xl text-text-dim disabled:opacity-50">×</button>
+        </div>
+        <p className="mt-2 text-sm text-text-dim">Send an enquiry, or email me directly at <a className="break-all text-accent-light underline" href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+        {status === "success" ? (
+          <div role="status" className="mt-6 rounded-lg border border-accent-light/30 p-4">
+            <p className="font-bold text-accent-light">Message sent.</p>
+            <p className="mt-1 text-text-dim">Thanks for reaching out. I&apos;ll get back to you soon.</p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
+            <input name="subject" type="hidden" value="Portfolio enquiry" />
+            <div><label htmlFor="contact-name" className="form-label">Name</label><input id="contact-name" name="name" autoComplete="name" required maxLength={120} disabled={status === "sending"} className="form-input" /></div>
+            <div><label htmlFor="contact-email" className="form-label">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} disabled={status === "sending"} className="form-input" /></div>
+            <div><label htmlFor="contact-message" className="form-label">Message</label><textarea id="contact-message" name="message" rows={4} required maxLength={4000} disabled={status === "sending"} className="form-input resize-y" /></div>
+            <p className="text-xs text-text-dim">Your message is delivered through Web3Forms.</p>
+            {status === "error" && <p role="alert" className="text-sm text-red-300">Your message could not be sent. Please try again or email me directly.</p>}
+            <button type="submit" disabled={status === "sending"} className="button-primary w-full justify-center disabled:opacity-60">{status === "sending" ? "Sending…" : "Send message"}</button>
+          </form>
         )}
+      </dialog>
     </>
   );
 }

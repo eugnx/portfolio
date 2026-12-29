@@ -1,31 +1,20 @@
 import ContactForm from "@/components/ContactForm";
-import Reveal from "@/components/Reveal";
-import { socials } from "@/data/content";
+import { profile, socials } from "@/data/content";
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-28 px-6 md:px-10 bg-bg-alt">
-      <div className="max-w-4xl mx-auto text-center">
-        <Reveal>
-          <h2 className="font-mono text-accent-light text-sm mb-2 tracking-wide">Contact /</h2>
-          <p className="text-2xl md:text-4xl font-bold mb-6">Let&apos;s work together</p>
-          <p className="text-text-dim mb-10 max-w-lg mx-auto">
-            Got a project in mind, or just want to say hi? My inbox is always open.
-          </p>
+    <section id="contact" className="section-padding">
+      <div className="mx-auto max-w-6xl rounded-[2rem] border border-accent-light/25 bg-bg-card px-6 py-12 text-center md:px-12 md:py-16">
+        <p className="section-label">Contact /</p>
+        <h2 className="section-heading">Let&apos;s build something together.</h2>
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-text-dim">I&apos;m interested in UK software engineering placements, internships and opportunities to collaborate. If you have a role or project in mind, I&apos;d love to hear from you.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <ContactForm />
-        </Reveal>
-
-        <Reveal delay={150}>
-          <ul className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-4 font-mono text-sm text-text-dim">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} className="hover:text-accent-light transition-colors">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+          <a className="button-secondary" href={profile.cv}>Request CV <span aria-hidden>↗</span></a>
+        </div>
+        <ul className="mt-8 flex flex-wrap justify-center gap-5 font-mono text-sm text-text-dim">
+          {socials.map(s => <li key={s.label}><a href={s.href} className="hover:text-accent-light">{s.label} <span aria-hidden>↗</span></a></li>)}
+        </ul>
       </div>
     </section>
   );
