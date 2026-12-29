@@ -55,54 +55,39 @@ body {
   border-radius: 5px;
 }
 
-/* scroll-reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Motion is progressive enhancement; content is never hidden by default. */
+@keyframes section-enter {
+  from { opacity: .65; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-.animate-spin-slow {
-  animation: spin-slow 6s linear infinite;
+.page-enter,
+[data-reveal].reveal-entered {
+  animation: section-enter .6s cubic-bezier(.22, 1, .36, 1) backwards;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-.animate-float {
-  animation: float 3.5s ease-in-out infinite;
+[data-reveal].reveal-entered:nth-child(3n + 2) { animation-delay: 60ms; }
+[data-reveal].reveal-entered:nth-child(3n + 3) { animation-delay: 120ms; }
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  background: var(--accent-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
 }
 
-@keyframes blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
+.motion-card {
+  transition: translate .22s ease, border-color .22s ease;
 }
-.animate-blink {
-  animation: blink 1s step-start infinite;
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion-card:hover { translate: 0 -3px; border-color: #a3e63573; }
 }
 
 /* Portfolio layout and interaction defaults */
@@ -150,9 +135,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .avatar-background {
   background: radial-gradient(ellipse at center, #304817 0%, #141c11 48%, #101210 76%);
 }
-.reveal { opacity: 1; transform: none; }
 @media (min-width: 768px) { .section-padding { padding: 6.5rem 2.5rem; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .scroll-progress { display: none; }
+  .page-enter, [data-reveal].reveal-entered { animation: none !important; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

@@ -135,12 +135,14 @@ export const labItems = [
 ];
 
 export const workExperience = [
+  { period: "October 2026 – present", role: "Freelance Web Developer · Danai Motors", detail: "Developed the Danai Motors business website to showcase its services and support its online presence. Maintain and update the site, refining page layouts and content to improve the customer experience.", href: "https://www.danaimotors.com/" },
   { period: "2023 – present", role: "Freelance designer & web developer", detail: "Build and refine websites, translating business requirements into usable digital experiences." },
   { period: "Professional experience", role: "Motion7 · Harare", detail: "Collaborated with colleagues on client work, adapting to business requirements and communicating with team members." },
 ];
 
 export const education = [
-  { period: "Expected 2029", detail: "Nottingham Trent University — BSc (Hons) Computer Science", note: "Second-year undergraduate; databases, web development, data structures and algorithms." },
+  { period: "September 2026 – present · Expected 2029", detail: "Nottingham Trent University — BSc (Hons) Computer Science", note: "Second-year undergraduate; databases, web development, data structures and algorithms." },
+  { period: "January – June 2026", detail: "Nottingham Trent International College — International Year One in Computing", note: "Programming, software engineering, information systems, networking and mathematics." },
   { period: "Prior education", detail: "Hilbright Science College", note: "O Levels and A Levels." },
 ];
 

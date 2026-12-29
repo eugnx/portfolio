@@ -6,7 +6,7 @@ export default function Hero() {
     <section id="start" className="relative isolate overflow-hidden px-6 pt-32 pb-16 md:px-10 md:pt-36 md:pb-20">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hero-background" />
       <div className="mx-auto grid min-h-[65vh] max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
+        <div className="page-enter">
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-light/30 bg-accent-light/5 px-3 py-1.5 font-mono text-xs text-accent-light">
             <span className="h-2 w-2 rounded-full bg-accent-light" aria-hidden /> {profile.availability}
           </p>
